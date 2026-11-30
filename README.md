@@ -54,8 +54,12 @@ python demo_2x8x32.py build            # digital twin demo
 Requires: ALINX AX7020 (Zynq-7020), JTAG programmer (Digilent JTAG-HS1),
 USB-UART (CP210x), Vivado/Vitis 2025.2, conda Python.
 
-Board artifacts (bitstream, ELF) are **not included** in this repository.
-Build locally:
+The board-level **source** is included under `fpga_ax7020/`: board RTL
+(`thz_board_top_2x8x32.sv`, `thz_axi_regs_rowwin.sv`, `thz_pattern_rom.sv`),
+ARM C sources (`sw/main_2x8x32.c`), Vivado/xsct build scripts, PS7 config,
+Block Design (`thz_system.bd`) and project file (`THz_2X8X32.xpr`).
+
+Board **artifacts** (bitstream, ELF) are **not included** — build locally:
 
 ```bash
 # Generate calibration + pattern ROM files
